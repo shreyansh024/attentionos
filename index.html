@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pointbreak</title>
+<title>AttentionOS</title>
 <meta name="theme-color" content="#2C1A38">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Pointbreak">
+<meta name="apple-mobile-web-app-title" content="AttentionOS">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -288,7 +288,7 @@ details.fold[open]>summary{margin-bottom:6px}
 
   <section id="setup" hidden>
     <h2>Connect your planner</h2>
-    <p class="help">Open the <b>Pointbreak</b> Google Sheet, go to the <b>Settings</b> tab and copy the <b>Connection link</b> (cell B3). Paste it here once. This phone remembers it.</p>
+    <p class="help">Open the <b>AttentionOS</b> Google Sheet, go to the <b>Settings</b> tab and copy the <b>Connection link</b> (cell B3). Paste it here once. This phone remembers it.</p>
     <form class="add" id="setup-form">
       <input class="full" type="url" id="f-link" placeholder="https://script.google.com/macros/s/…/exec?key=…" required autocomplete="off">
       <button class="btn full" type="submit">Connect</button>
@@ -953,7 +953,7 @@ function renderPlaybook(){
     [slot1,"Post slot 1 if today's reel is ready. 15 minutes replying to comments and DMs on all three accounts."],
     [shoot,"Shoot window: 30–45 minutes for today's or tomorrow's reel"+(shoot>17*60+30?". It's after sunset: use the LED, not the tube lights.":", while daylight is good.")],
     [slot2,"Post slot 2. Reply to every comment in the first hour."],
-    [night,"Nightly stock sheet. Tick off today in Pointbreak and look at tomorrow."]];
+    [night,"Nightly stock sheet. Tick off today in AttentionOS and look at tomorrow."]];
   $("pb-day").innerHTML=rows.map(([at,txt])=>'<tr><td class="mono" style="white-space:nowrap">'+fromMin(at)+'</td><td>'+esc(txt)+'</td></tr>').join("");
 }
 function render(){
@@ -1071,7 +1071,7 @@ function renderTeam(){
   let h="";
   if(open){
     h='<button class="back" data-act="back">‹ Back</button>'+(B.docs[open]?docView(open)
-      :'<div class="status">'+(T.tries<9?"This page is still on its way. It takes a minute or two after the brief arrives, and Pointbreak keeps checking.":"This page isn't in the latest update. Close and reopen Pointbreak to check again.")+'</div>');
+      :'<div class="status">'+(T.tries<9?"This page is still on its way. It takes a minute or two after the brief arrives, and AttentionOS keeps checking.":"This page isn't in the latest update. Close and reopen AttentionOS to check again.")+'</div>');
   }else if(T.tab==="brief"){
     const notes=all.filter(p=>kind(p)==="note").sort().reverse();
     h=briefs.length?docView(briefs[0]):'<div class="empty">No brief yet. It arrives every morning at 8:30.</div>';
@@ -1198,7 +1198,7 @@ $("team-form").addEventListener("submit",e=>{
   e.preventDefault();
   try{const u=new URL($("team-link").value.trim());if(!new URLSearchParams(u.hash.slice(1)).get("k"))throw 0;
     $("team-link").value="";location.hash=u.hash}   // handled like tapping the link: hashchange → readHash
-  catch(err){$("team-lock-msg").textContent="That isn't a Pointbreak link. Copy one from your Telegram brief (it starts with shreyansh024.github.io/pointbreak)."}
+  catch(err){$("team-lock-msg").textContent="That isn't a AttentionOS link. Copy one from your Telegram brief (it starts with shreyansh024.github.io/attentionos)."}
 });
 $("f-date").value=todayKey();
 
